@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cloudflare Pages Free Landing Page for Digital Marketing" />
+  <title>Your Brand – Digital Marketing</title>
+  <meta name="theme-color" content="#0d9488" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      line-height: 1.6;
+      background: #f9fafb;
+      color: #111827;
+    }
+    header {
+      background: #0d9488;
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    header h1 { margin: 0; font-size: 2rem; }
+    header p { margin: 0.5rem 0 0; font-size: 1.125rem; }
+    main {
+      max-width: 800px;
+      margin: auto;
+      padding: 2rem 1rem;
+    }
+    section { margin-bottom: 2rem; }
+    iframe {
+      width: 100%;
+      min-height: 600px;
+      border: none;
+      border-radius: 8px;
+    }
+    a.button {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #0d9488;
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 1rem;
+      text-align: center;
+    }
+    footer {
+      background: #111827;
+      color: #f3f4f6;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.875rem;
+    }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.5rem; }
+      header p { font-size: 1rem; }
+    }
+    @media (prefers-color-scheme: dark) {
+      body { background: #111827; color: #f3f4f6; }
+      header { background: #14b8a6; }
+      footer { background: #0f172a; color: #e5e7eb; }
+      a.button { color: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Your Brand</h1>
+    <p>Grow smarter with free digital marketing tools</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Get Started</h2>
+      <p>Fill in the form below to join our community and receive updates.</p>
+      <!-- Google Form Embed -->
+      <iframe src="https://docs.google.com/forms/d/e/YOUR_FORM_ID/viewform?embedded=true">Loading…</iframe>
+    </section>
+
+    <section>
+      <h2>Why Choose Us?</h2>
+      <ul>
+        <li>✔ Cloudflare-powered landing page</li>
+        <li>✔ Free digital marketing resources</li>
+        <li>✔ Zaraz-ready for analytics and tracking</li>
+        <li>✔ Clean, modern, mobile-first design</li>
+      </ul>
+      <div style="text-align:center;">
+        <a href="https://www.cloudflare.com/" target="_blank" class="button" onclick="track('platform_click',{platform:'Cloudflare'})">Visit Cloudflare</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Your Brand. Built with Cloudflare Pages Free Plan.</p>
+  </footer>
+
+  <!-- Zaraz Queue Placeholder -->
+  <script>
+    window.zaraz = window.zaraz || { trackQueue: [] };
+    function track(event, data={}) {
+      if (window.zaraz && window.zaraz.track) {
+        window.zaraz.track(event, data);
+      } else {
+        window.zaraz.trackQueue.push([event, data]);
+      }
+    }
+
+    // Track Google Form loaded event
+    const formFrame = document.querySelector('iframe');
+    if(formFrame) {
+      formFrame.addEventListener('load', () => {
+        track('form_loaded');
+      });
+    }
+
+    // Adaptive iframe height for responsiveness
+    function resizeForm() {
+      if(formFrame) {
+        const h = Math.max(480, Math.min(900, Math.round(window.innerHeight * 0.8)));
+        formFrame.style.height = h + 'px';
+      }
+    }
+    window.addEventListener('resize', resizeForm);
+    window.addEventListener('orientationchange', resizeForm);
+    document.addEventListener('DOMContentLoaded', resizeForm);
+  </script>
+</body>
+</html>
